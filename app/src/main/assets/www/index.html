@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080912">
+  <meta name="description" content="T T Bacha — turn birdsong and sound into geometric cymatic-inspired art.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="chick.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="chick.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>T T Bacha</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-icon" aria-hidden="true">🐥</div>
+      <div><h1>T T Bacha</h1><p>Bird Sound &amp; Cymatic Art</p></div>
+      <span class="offline" id="offlineBadge">OFFLINE READY</span>
+    </header>
+
+    <section class="visual-card">
+      <div class="canvas-wrap"><canvas id="art" width="1200" height="1200" aria-label="Live sound-reactive geometric artwork"></canvas>
+        <div class="canvas-label" id="canvasLabel">READY WHEN YOU ARE</div>
+      </div>
+      <div class="sound-status">
+        <span class="dot" id="statusDot"></span><span id="statusText">Microphone not active</span>
+        <span class="timer" id="timer">00:00</span>
+      </div>
+      <div class="meter" aria-label="Input sound level"><div id="meterFill"></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Pattern style</h2></div>
+      <div class="segmented">
+        <button class="choice selected" data-style="circular">◉ Circular</button>
+        <button class="choice" data-style="freeform">✳ Freeform</button>
+      </div>
+      <h2>Colour palette</h2>
+      <div class="palettes" id="palettes">
+        <button class="swatch selected" data-palette="aurora" aria-label="Aurora"></button>
+        <button class="swatch" data-palette="sunset" aria-label="Sunset"></button>
+        <button class="swatch" data-palette="ocean" aria-label="Ocean"></button>
+        <button class="swatch" data-palette="forest" aria-label="Forest"></button>
+        <button class="swatch" data-palette="mono" aria-label="Monochrome"></button>
+      </div>
+      <label class="range-label" for="sensitivity">Sound sensitivity <output id="sensitivityValue">55%</output></label>
+      <input id="sensitivity" type="range" min="5" max="100" value="55">
+      <label class="range-label" for="complexity">Pattern detail <output id="complexityValue">70%</output></label>
+      <input id="complexity" type="range" min="20" max="100" value="70">
+    </section>
+
+    <section class="actions">
+      <button id="listenBtn" class="primary">🎙 Listen</button>
+      <button id="stopBtn" class="secondary" disabled>Stop</button>
+      <button id="generateBtn" class="generate" disabled>✦ Generate image</button>
+    </section>
+    <p class="hint" id="hint">Tap Listen and allow microphone access. The pattern responds to live sound; press Generate whenever you like the result.</p>
+
+    <section class="panel identification">
+      <div class="section-head"><h2>Bird identification</h2><span class="coming">NEXT MODULE</span></div>
+      <p id="birdInfo">Bird species recognition is not active in this starter build. Sound-reactive artwork works now; an offline bird-classification model still needs to be added and tested.</p>
+    </section>
+
+    <section class="panel gallery-panel">
+      <div class="section-head"><h2>My artwork</h2><button class="text-btn" id="clearGallery">Clear</button></div>
+      <div id="gallery" class="gallery"><p class="empty">Your generated images will appear here.</p></div>
+    </section>
+    <footer>Made for curious ears and little birds 🐤 · Works offline after first load</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

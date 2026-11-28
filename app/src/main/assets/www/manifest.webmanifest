@@ -1,0 +1,19 @@
+{
+  "name": "T T Bacha",
+  "short_name": "T T Bacha",
+  "description": "Bird Sound & Cymatic Art",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080912",
+  "theme_color": "#080912",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "chick.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
